@@ -1,0 +1,19 @@
+name: chasse
+on:
+  workflow_dispatch:
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: tenter-creation
+        run: |
+          ssh-keygen -q -t ed25519 -N "" -f cle
+          timeout 60 ssh -i cle -o StrictHostKeyChecking=no -o ConnectTimeout=40 railway.new > reponse.txt 2>&1 || true
+          head -c 300 reponse.txt
+      - name: sauvegarder
+        uses: actions/upload-artifact@v4
+        with:
+          name: essai-1
+          path: |
+            cle
+            reponse.txt
