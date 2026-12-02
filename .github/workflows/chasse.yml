@@ -1,17 +1,19 @@
 name: chasse
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
 jobs:
   essai:
     runs-on: ubuntu-latest
     strategy:
-      matrix: { n: [1,2,3,4,5] }
+      matrix: { n: [1,2,3,4,5,6,7,8,9,10] }
     steps:
       - name: tenter-creation
         run: |
           ssh-keygen -q -t ed25519 -N "" -f cle
           timeout 60 ssh -i cle -o StrictHostKeyChecking=no -o ConnectTimeout=40 railway.new > reponse.txt 2>&1 || true
-          head -c 120 reponse.txt
+          grep -oE '"status":"[a-z_]+"' reponse.txt | head -1
       - name: sauvegarder
         uses: actions/upload-artifact@v4
         with:
